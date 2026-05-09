@@ -1,0 +1,289 @@
+/* 
+  To-Do-List Styles 
+  - Layout and responsive behavior for a dynamic task list.
+*/
+
+:root {
+  /* Core Theme Colors */
+  --color-primary-contrast: rgb(255, 255, 255);
+  --color-neutral-surface: rgb(245, 245, 245);
+  --color-neutral-border: rgb(60, 60, 60);
+  --color-accent-critical: rgb(200, 50, 50);
+  --color-danger-surface: darkred;
+  --color-primary-text: rgb(20, 20, 20);
+
+  /* State & Emphasis */
+  --opacity-completed: 0.75;
+  --opacity-secondary-text: 0.95;
+}
+
+/* Page Layout */
+
+.pageContent {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 4px 8px;
+}
+
+.contentColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: calc(100vh - 8px);
+}
+
+/* Toolbar (Filter & Search) */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 10px;
+}
+
+.filterGroup {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.filterButton {
+  background-color: var(--color-neutral-surface);
+  border: 1px solid var(--color-neutral-border);
+  cursor: pointer;
+}
+
+.filterButtonActive {
+  background-color: var(--color-primary-contrast);
+  border: 2px solid var(--color-accent-critical);
+  cursor: pointer;
+}
+
+.searchInput {
+  min-width: 220px;
+}
+
+/* Add Task Form */
+
+.addNewTaskContainer {
+  display: grid;
+  grid-template-columns: 250px 200px 100px;
+  gap: 10px;
+  align-items: center;
+  color: var(--color-primary-contrast);
+}
+
+.addTaskInput {
+  padding-top: 8px;
+}
+
+.addTaskButton {
+  padding-top: 8px;
+}
+
+.addDescriptionContainer {
+  padding: 0 10px 0 0;
+}
+
+.addDescriptionTextarea {
+  width: 100%;
+  font-size: 18px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  resize: vertical;
+}
+
+/* Status / Hints */
+
+.hintText {
+  color: var(--color-primary-contrast);
+  margin: 0 10px;
+  opacity: var(--opacity-secondary-text);
+  text-align: center;
+  font-size: 14px;
+}
+ 
+.emptyList {
+  color: var(--color-primary-contrast);
+  margin-left: 10px;
+}
+
+.loadingText {
+  color: var(--color-primary-contrast);
+  margin-left: 10px;
+}
+
+/* Task List (Virtualized) */
+
+.virtualListContainer {
+  width: 100%;
+}
+
+.todoListContainer {
+  display: grid;
+  grid-template-columns: 40px 1fr 200px 44px 100px;
+  gap: 10px;
+  align-items: center;
+  color: var(--color-primary-contrast);
+  margin-bottom: 10px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.todoListContainer > * {
+  min-width: 0;
+}
+
+.todoListContainer:hover {
+  outline: 2px solid var(--color-neutral-border);
+  outline-offset: 2px;
+}
+
+.todoListContainerSelected {
+  outline: 2px solid var(--color-accent-critical);
+  outline-offset: 2px;
+}
+
+/* Row content */
+.completeCheckbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.taskTitle {
+  font-weight: 600;
+}
+
+.taskTitleCompleted {
+  font-weight: 600;
+  text-decoration: line-through;
+  opacity: var(--opacity-completed);
+}
+
+.dueDate {
+  opacity: var(--opacity-secondary-text);
+}
+
+/* Row action buttons */
+.editTaskButton {
+  background-color: var(--color-neutral-surface);
+  border: 1px solid var(--color-neutral-border);
+  border-radius: 6px;
+  height: 24px;
+  width: 32px;
+  line-height: 1;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.editTaskButton:focus {
+  outline: 2px solid var(--color-accent-critical);
+  outline-offset: 2px;
+}
+
+.deleteTaskButton {
+  background-color: var(--color-danger-surface);
+  color: var(--color-primary-contrast);
+  cursor: pointer;
+}
+
+/* Details Panel */
+
+.detailsPanel {
+  background-color: var(--color-primary-contrast);
+  border: 2px solid var(--color-accent-critical);
+  color: var(--color-primary-text);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px;
+}
+
+.detailsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.detailsTitle {
+  margin: 0;
+}
+
+.detailsButtonRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.detailsCloseButton {
+  background-color: var(--color-neutral-surface);
+  border: 1px solid var(--color-neutral-border);
+  cursor: pointer;
+}
+
+.detailsActionButton {
+  background-color: var(--color-neutral-surface);
+  border: 1px solid var(--color-neutral-border);
+  cursor: pointer;
+}
+
+.detailsBody {
+  margin-top: 10px;
+}
+
+.detailsRow {
+  margin: 8px 0;
+}
+
+.detailsLabel {
+  font-weight: 700;
+}
+
+.detailsField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.detailsTextarea {
+  font-size: 18px;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: auto;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+}
+
+/* Responsive layout for small screens */
+
+@media (max-width: 600px) {
+  .addNewTaskContainer {    
+    grid-template-columns: 1fr;
+  }
+
+  .todoListContainer {
+    grid-template-columns: 36px 1fr 50px 44px 70px;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .deleteTaskButton {
+    width: 100%;
+  }
+  
+  .editTaskButton {
+    width: 44px;
+  }
+}
